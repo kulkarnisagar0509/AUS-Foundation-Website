@@ -1,0 +1,111 @@
+.final {
+  position: relative;
+  overflow: clip;
+  background:
+    radial-gradient(70% 80% at 100% 100%, rgb(18 48 74 / 0.55), transparent 65%),
+    var(--blue);
+  color: var(--on-blue);
+}
+
+.final__backdrop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Concentric rings echoing the circular logo mark */
+.final__rings {
+  position: absolute;
+  top: -22%;
+  left: -14%;
+  width: min(70vw, 760px);
+  aspect-ratio: 1;
+  border: 2px solid rgb(255 255 255 / 0.12);
+  border-radius: 50%;
+  pointer-events: none;
+  box-shadow:
+    0 0 0 60px rgb(255 255 255 / 0.025),
+    0 0 0 120px rgb(255 255 255 / 0.02);
+}
+
+.final__grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(2.5rem, 6vw, 6rem);
+  align-items: center;
+}
+
+.final__title {
+  color: var(--white);
+  max-width: 14ch;
+}
+
+.final__lead {
+  max-width: 40ch;
+  margin-top: 1.5rem;
+  color: var(--white);
+  font-size: var(--text-lead);
+  line-height: 1.55;
+}
+
+.final__text {
+  max-width: 48ch;
+  margin-top: 1rem;
+}
+
+.final__actions {
+  margin-top: 2.25rem;
+}
+
+@media (max-width: 959.98px) {
+  .final__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Liquid motion, used once: a soft teal-to-green form slowly changes shape
+   behind the contact card. */
+.final__blob {
+  position: absolute;
+  right: -6%;
+  bottom: -18%;
+  width: min(48vw, 560px);
+  aspect-ratio: 1;
+  border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%;
+  background: linear-gradient(135deg, rgb(7 156 145 / 0.55), rgb(56 168 82 / 0.35));
+  opacity: 0.6;
+}
+
+.final__aurora {
+  top: -40%;
+  right: 20%;
+  width: max(520px, 44vw);
+  background: radial-gradient(closest-side, rgb(255 255 255 / 0.12), transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .final__blob {
+    animation: blob-morph 18s ease-in-out infinite alternate;
+  }
+
+  .final__aurora {
+    animation: aurora-b 26s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes blob-morph {
+  33% {
+    border-radius: 63% 37% 54% 46% / 55% 48% 52% 45%;
+    transform: rotate(8deg) scale(1.04);
+  }
+  66% {
+    border-radius: 38% 62% 40% 60% / 62% 35% 65% 38%;
+    transform: rotate(-6deg) scale(0.97);
+  }
+  100% {
+    border-radius: 55% 45% 33% 67% / 46% 58% 42% 54%;
+    transform: rotate(4deg) scale(1.02);
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "AUS Foundation",
+  "short_name": "AUS Foundation",
+  "description": "Supporting children and youth with disabilities across Canada.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#0756B5",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

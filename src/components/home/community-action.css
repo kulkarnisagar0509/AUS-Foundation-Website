@@ -1,0 +1,194 @@
+.action {
+  background: var(--sky);
+}
+
+/* Desktop: 12 columns x 2 rows
+   [ support (tall photo) | volunteer (wide)            ]
+   [ support              | partner      | opportunity  ] */
+.action__grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: minmax(260px, auto) minmax(300px, auto);
+  gap: var(--bento-gap);
+}
+
+.action__support {
+  grid-column: 1 / span 6;
+  grid-row: 1 / span 2;
+  min-height: 560px;
+  gap: 0.85rem;
+}
+
+.action__support-title {
+  font-size: var(--text-card-lg);
+}
+
+.action__support-text {
+  max-width: 42ch;
+  font-size: 1rem;
+}
+
+.action__support .card-link {
+  color: var(--white);
+}
+
+.action__volunteer {
+  grid-column: 7 / span 6;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  gap: 1.5rem;
+  padding: 0;
+  background: var(--teal-ink);
+  color: rgb(255 255 255 / 0.92);
+}
+
+.action__volunteer-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: clamp(1.5rem, 1rem + 1.4vw, 2.25rem) 0 clamp(1.5rem, 1rem + 1.4vw, 2.25rem) clamp(1.5rem, 1rem + 1.4vw, 2.25rem);
+}
+
+.action__volunteer .bento-card__title {
+  color: var(--white);
+}
+
+.action__volunteer .card-link {
+  margin-top: auto;
+}
+
+.action__volunteer-media {
+  position: relative;
+  overflow: hidden;
+}
+
+.action__volunteer-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 55% 50%;
+  transition: transform 0.9s var(--ease-out);
+}
+
+.action__support .media-fill img {
+  object-position: 50% 45%;
+}
+
+.action__partner {
+  grid-column: 7 / span 3;
+  gap: 0.75rem;
+  background: var(--white);
+  border: 1px solid var(--line);
+}
+
+.action__partner-media {
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  margin: calc(clamp(1.5rem, 1rem + 1.4vw, 2.25rem) * -1) calc(clamp(1.5rem, 1rem + 1.4vw, 2.25rem) * -1) 0.5rem;
+}
+
+.action__partner-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.9s var(--ease-out);
+}
+
+.action__opportunity {
+  grid-column: 10 / span 3;
+  gap: 0.75rem;
+  background: var(--orange-tint);
+}
+
+.action__partner .card-link,
+.action__opportunity .card-link {
+  margin-top: auto;
+  color: var(--navy);
+}
+
+.action__opportunity .bento-card__icon {
+  margin-bottom: auto;
+}
+
+@media (hover: hover) {
+  .action__volunteer:hover .action__volunteer-media img,
+  .action__partner:hover .action__partner-media img {
+    transform: scale(1.05);
+  }
+}
+
+/* Icon chips */
+.action__icon--accent {
+  background: var(--orange);
+  color: var(--navy);
+}
+
+.action__icon--glass {
+  background: rgb(255 255 255 / 0.14);
+  color: var(--white);
+}
+
+.action__icon--blue {
+  background: var(--sky);
+  color: var(--blue);
+}
+
+.action__icon--orange {
+  background: var(--white);
+  color: var(--orange-ink);
+}
+
+@media (max-width: 1099.98px) {
+  .action__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto;
+  }
+
+  .action__support {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    min-height: 440px;
+  }
+
+  .action__volunteer {
+    grid-column: 1 / -1;
+  }
+
+  .action__partner {
+    grid-column: 1;
+  }
+
+  .action__opportunity {
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 640px) {
+  .action__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .action__support {
+    min-height: 420px;
+  }
+
+  .action__partner,
+  .action__opportunity {
+    grid-column: 1;
+  }
+
+  .action__volunteer {
+    grid-template-columns: 1fr;
+  }
+
+  .action__volunteer-body {
+    padding: 1.5rem;
+  }
+
+  .action__volunteer-media {
+    aspect-ratio: 16 / 10;
+    order: -1;
+  }
+}

@@ -1,0 +1,177 @@
+.together {
+  background: var(--ivory);
+}
+
+/* Heading and introduction span the top so the photos below get full width */
+.together__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: end;
+  margin-bottom: clamp(2.25rem, 4vw, 3.25rem);
+}
+
+.together__head .section-title {
+  max-width: 14ch;
+}
+
+/* Three photo-led role cards. Landscape frames keep the people in each
+   photo fully visible instead of slicing them into narrow tiles. */
+.together__roles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--bento-gap);
+}
+
+.role-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--white);
+  transition:
+    transform 0.4s var(--ease-out),
+    box-shadow 0.4s ease;
+}
+
+@media (hover: hover) {
+  .role-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .role-card:hover .role-card__photo img {
+    transform: scale(1.04);
+  }
+}
+
+.role-card__photo {
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: var(--sky);
+}
+
+.role-card__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.9s var(--ease-out);
+}
+
+/* Per-photo framing so faces stay in view */
+.role-card--family .role-card__photo img {
+  object-position: 50% 40%;
+}
+
+.role-card--educator .role-card__photo img {
+  object-position: 45% 40%;
+}
+
+.role-card--volunteers .role-card__photo img {
+  object-position: 20% 35%;
+}
+
+.role-card__body,
+.more-role {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.85rem;
+  align-items: start;
+}
+
+.role-card__body {
+  padding: 1.25rem 1.4rem 1.5rem;
+}
+
+.role-card__icon {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: var(--teal-tint);
+  color: var(--teal-ink);
+}
+
+.role-card__title {
+  font-size: 1.125rem;
+}
+
+.role-card__text {
+  margin-top: 0.15rem;
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+/* Remaining roles and the call to action in one closing strip */
+.together__more {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+  margin-top: var(--bento-gap);
+  padding: clamp(1.25rem, 1rem + 1vw, 1.75rem) clamp(1.25rem, 1rem + 1.5vw, 2rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--white);
+}
+
+.together__more-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem 2.5rem;
+}
+
+@media (max-width: 959.98px) {
+  .together__head {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+
+  .together__roles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Three cards in two columns: the third spans the row as a wide card */
+  .role-card:last-child {
+    grid-column: 1 / -1;
+    flex-direction: row;
+  }
+
+  .role-card:last-child .role-card__photo {
+    flex: 1 1 55%;
+    aspect-ratio: auto;
+    min-height: 220px;
+  }
+
+  .role-card:last-child .role-card__body {
+    flex: 1 1 45%;
+    align-self: center;
+  }
+}
+
+@media (max-width: 640px) {
+  .together__roles {
+    grid-template-columns: 1fr;
+  }
+
+  .role-card:last-child {
+    flex-direction: column;
+  }
+
+  .role-card:last-child .role-card__photo {
+    flex: none;
+    aspect-ratio: 4 / 3;
+    min-height: 0;
+  }
+
+  .together__more-list {
+    flex-direction: column;
+  }
+
+  .together__more .btn {
+    width: 100%;
+  }
+}

@@ -1,0 +1,241 @@
+.contact-form {
+  color: var(--slate);
+  padding: clamp(1.5rem, 1rem + 2.5vw, 2.75rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--white);
+  box-shadow: var(--shadow-md);
+}
+
+.contact-form__title {
+  font-size: var(--text-h3);
+}
+
+.contact-form__note {
+  margin-top: 0.35rem;
+  font-size: var(--text-sm);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-block: 1.75rem;
+}
+
+.form-field {
+  display: grid;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.form-field--full {
+  grid-column: 1 / -1;
+}
+
+.form-field label {
+  color: var(--navy);
+  font-size: 0.975rem;
+  font-weight: 800;
+}
+
+.form-field__optional {
+  color: var(--slate);
+  font-weight: 600;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.7rem 0.9rem;
+  border: 1.5px solid #7d8a9c; /* 3.6:1 against white for UI boundaries */
+  border-radius: var(--radius-sm);
+  background: var(--white);
+  color: var(--navy);
+  font-size: 1rem;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.form-field textarea {
+  resize: vertical;
+  min-height: 8rem;
+}
+
+.form-field input:hover,
+.form-field select:hover,
+.form-field textarea:hover {
+  border-color: var(--navy);
+}
+
+.form-field input:focus-visible,
+.form-field select:focus-visible,
+.form-field textarea:focus-visible {
+  outline: 3px solid rgb(7 86 181 / 0.35);
+  outline-offset: 0;
+  border-color: var(--blue);
+}
+
+.form-field [aria-invalid='true'] {
+  border-color: var(--error);
+}
+
+.form-field__error {
+  color: var(--error);
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.form-honeypot {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.contact-form__submit {
+  min-width: 10rem;
+}
+
+.contact-form__submit:disabled {
+  cursor: progress;
+  opacity: 0.75;
+}
+
+.contact-form__status-region:not(:empty) {
+  margin-top: 1.25rem;
+}
+
+.contact-form__status {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.975rem;
+  font-weight: 650;
+  line-height: 1.5;
+}
+
+.contact-form__status-icon {
+  flex: none;
+  margin-top: 0.1rem;
+}
+
+.contact-form__status--error {
+  background: #fdecea;
+  color: var(--error);
+}
+
+.contact-form__status--success {
+  background: var(--green-tint);
+  color: var(--green-ink);
+}
+
+.contact-form__status--submitting {
+  background: var(--sky);
+  color: var(--navy);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .contact-form__status--submitting .contact-form__status-icon {
+    animation: spin 1s linear infinite;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 560px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-form__submit {
+    width: 100%;
+  }
+}
+
+/* The form card is white even inside dark sections: keep a blue focus ring */
+.contact-form :focus-visible {
+  outline-color: var(--blue);
+}
+
+/* ---------- Field micro-interactions ---------- */
+.form-field label {
+  transition: color 0.2s ease;
+}
+
+.form-field:focus-within label {
+  color: var(--blue);
+}
+
+/* A completed, valid field (after the visitor moves on) */
+.form-field [data-valid] {
+  border-color: var(--green-ink);
+  box-shadow: inset 0 0 0 1px var(--green-ink);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* One short shake when a field becomes invalid. The red border and the
+     message carry the meaning; the motion only draws the eye. */
+  .form-field [aria-invalid='true'] {
+    animation: field-shake 0.4s ease;
+  }
+
+  .form-field__error {
+    animation: error-in 0.3s var(--ease-out);
+  }
+
+  /* Success: the check draws itself, shown only after a real send succeeds */
+  .contact-form__status--success .contact-form__status-icon path {
+    stroke-dasharray: 24;
+    animation: check-draw 0.6s 0.15s ease-out both;
+  }
+
+  .contact-form__status--success .contact-form__status-icon circle {
+    transform-origin: center;
+    animation: check-pop 0.45s var(--ease-out) both;
+  }
+}
+
+@keyframes field-shake {
+  20%,
+  60% {
+    transform: translateX(-5px);
+  }
+  40%,
+  80% {
+    transform: translateX(5px);
+  }
+}
+
+@keyframes error-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes check-draw {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes check-pop {
+  from {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+}

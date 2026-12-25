@@ -1,0 +1,437 @@
+.hero {
+  --hero-arc-blue: #4f9bea;
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: clip;
+  /* One screen: the full viewport below the sticky header */
+  min-height: calc(100svh - var(--header-height));
+  padding-block: clamp(2rem, 5svh, 4rem);
+  background: var(--navy);
+  color: var(--on-navy);
+}
+
+/* Aurora: three soft brand-colour lights drifting slowly behind the content,
+   plus a large faint ring echoing the circular logo mark. Transforms only,
+   no blur filters, so the motion stays on the compositor. */
+.hero__backdrop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+
+.aurora--blue {
+  top: -25%;
+  right: -15%;
+  width: max(700px, 60vw);
+  background: radial-gradient(closest-side, rgb(7 86 181 / 0.7), transparent);
+}
+
+.aurora--teal {
+  bottom: -55%;
+  left: -15%;
+  width: max(560px, 48vw);
+  background: radial-gradient(closest-side, rgb(7 156 145 / 0.4), transparent);
+}
+
+.aurora--green {
+  top: 15%;
+  right: 22%;
+  width: max(340px, 26vw);
+  background: radial-gradient(closest-side, rgb(56 168 82 / 0.22), transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .aurora--blue {
+    animation: aurora-a 24s ease-in-out infinite alternate;
+  }
+
+  .aurora--teal {
+    animation: aurora-b 28s ease-in-out infinite alternate;
+  }
+
+  .aurora--green {
+    animation: aurora-c 20s ease-in-out infinite alternate;
+  }
+}
+
+
+/* Pointer glow (desktop, mouse only; positioned by GSAP) */
+.hero__glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 560px;
+  height: 560px;
+  margin: -280px 0 0 -280px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(92 207 195 / 0.16), transparent);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hero__backdrop::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: -12%;
+  width: min(78svh, 760px);
+  aspect-ratio: 1;
+  border: 1px solid rgb(255 255 255 / 0.08);
+  border-radius: 50%;
+  transform: translateY(-50%);
+  box-shadow:
+    0 0 0 70px rgb(255 255 255 / 0.015),
+    0 0 0 140px rgb(255 255 255 / 0.012);
+}
+
+.hero__grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+}
+
+.hero__copy .eyebrow {
+  margin-bottom: clamp(0.75rem, 2.2svh, 1.5rem);
+}
+
+.hero__title {
+  max-width: 13ch;
+  color: var(--white);
+  font-size: var(--text-hero);
+  font-weight: 750;
+  line-height: 1.03;
+  letter-spacing: -0.035em;
+}
+
+.hero__highlight {
+  color: var(--orange);
+}
+
+.hero__text {
+  max-width: 35rem;
+  margin-top: clamp(1rem, 2.6svh, 1.75rem);
+  color: var(--on-navy);
+  font-size: clamp(1.0625rem, min(1.3vw, 2.4svh), 1.25rem);
+  line-height: 1.6;
+}
+
+.hero__actions {
+  margin-top: clamp(1.5rem, 3.6svh, 2.5rem);
+}
+
+/* ---------- Layered visual ---------- */
+.hero__visual {
+  position: relative;
+  /* Landscape-leaning so both people in the photo stay in frame; the height cap
+     keeps the composition above the fold on short laptop screens. */
+  width: 100%;
+  aspect-ratio: 1.12 / 1;
+  max-height: min(calc(100svh - var(--header-height) - 6rem), 600px);
+  min-height: 360px;
+  justify-self: end;
+}
+
+.hero__photo {
+  position: absolute;
+  inset: 0 5% 16% 12%;
+  z-index: 1;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  box-shadow: 0 40px 80px -30px rgb(0 0 0 / 0.55);
+}
+
+.hero__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Keep all three volunteers' faces in frame */
+  object-position: 60% 35%;
+}
+
+.hero__block {
+  position: absolute;
+  inset: 14% 0 6% 42%;
+  border-radius: var(--radius-xl);
+  background: var(--teal);
+}
+
+.hero__chip {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  z-index: 2;
+  width: clamp(130px, 34%, 230px);
+  aspect-ratio: 1;
+}
+
+.hero__ring {
+  position: absolute;
+  inset: -12%;
+  width: 124%;
+  height: 124%;
+  overflow: visible;
+}
+
+.hero__chip-photo {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border: 6px solid var(--navy);
+  border-radius: 50%;
+  background: var(--navy);
+}
+
+.hero__chip-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero__wave {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: clamp(22px, 3.6vw, 52px);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero__wave svg {
+  display: block;
+  width: 200%;
+  height: 100%;
+}
+
+.hero__wave-front {
+  fill: var(--sky);
+}
+
+.hero__wave-back {
+  fill: var(--sky);
+  opacity: 0.35;
+  transform: translateX(-12%) scaleY(1.25);
+  transform-origin: bottom;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero__wave svg {
+    animation: wave-slide 26s linear infinite;
+  }
+}
+
+@keyframes wave-slide {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Claymorphism, used once: the orange sphere has soft inner light and depth */
+.hero__dot {
+  position: absolute;
+  top: 5%;
+  left: 3%;
+  z-index: 2;
+  width: clamp(40px, 4.8vw, 62px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #ffc37f, var(--orange) 55%, #d8701a);
+  box-shadow:
+    inset -6px -8px 14px rgb(150 64 0 / 0.35),
+    inset 5px 6px 10px rgb(255 255 255 / 0.4),
+    10px 16px 26px rgb(0 0 0 / 0.35);
+  transform-origin: 50% 240%;
+}
+
+/* Small floating ring near the photo */
+.hero__float-ring {
+  position: absolute;
+  top: -3%;
+  right: 16%;
+  z-index: 2;
+  width: clamp(22px, 2.6vw, 34px);
+  aspect-ratio: 1;
+  border: 3px solid var(--teal-bright);
+  border-radius: 50%;
+}
+
+/* Parallax depths: --hero-scroll runs 0 to 1 as the hero scrolls away (GSAP).
+   translate is separate from transform, so it composes with the entrances. */
+.hero__photo {
+  translate: 0 calc(var(--hero-scroll, 0) * 40px);
+}
+
+.hero__block {
+  translate: 0 calc(var(--hero-scroll, 0) * 100px);
+}
+
+.hero__chip {
+  translate: 0 calc(var(--hero-scroll, 0) * -60px);
+}
+
+.hero__dot {
+  translate: 0 calc(var(--hero-scroll, 0) * -120px);
+}
+
+.hero__float-ring {
+  translate: 0 calc(var(--hero-scroll, 0) * -90px);
+}
+
+/* ---------- Tablet and mobile ---------- */
+@media (max-width: 959.98px) {
+  .hero {
+    min-height: 0;
+    padding-block: clamp(2.5rem, 7vw, 4rem) clamp(3rem, 8vw, 4.5rem);
+  }
+
+  .hero__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero__title {
+    font-size: clamp(2.375rem, 1.6rem + 4vw, 3.75rem);
+  }
+
+  .hero__text {
+    font-size: var(--text-lead);
+  }
+
+  .hero__visual {
+    width: min(100%, 560px);
+    max-height: none;
+    min-height: 0;
+    aspect-ratio: 1 / 0.86;
+    justify-self: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero__photo {
+    inset: 0 4% 18% 10%;
+  }
+
+  .hero__chip-photo {
+    border-width: 4px;
+  }
+}
+
+/* ---------- Entrance (CSS, so it runs from the prerendered HTML) ----------
+   Text only rises; it is never transparent, so it paints immediately and the
+   headline remains a fast Largest Contentful Paint. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero__copy > * {
+    animation: hero-rise 0.8s var(--ease-out) both;
+  }
+
+  .hero__title {
+    animation-delay: 0.05s;
+  }
+
+  .hero__text {
+    animation-delay: 0.15s;
+  }
+
+  .hero__actions {
+    animation-delay: 0.25s;
+  }
+
+  .hero__photo {
+    animation: hero-unmask 1.2s var(--ease-out) both;
+  }
+
+  .hero__photo img {
+    animation: hero-settle 1.6s var(--ease-out) both;
+  }
+
+  .hero__block {
+    animation: hero-slide 1.2s 0.1s var(--ease-out) both;
+  }
+
+  .hero__chip {
+    animation: hero-pop 0.9s 0.45s var(--ease-out) both;
+  }
+
+  /* Each arc draws itself by growing its dash from zero length */
+  .hero__arc {
+    animation: hero-draw 0.9s calc(0.6s + var(--i) * 0.12s) cubic-bezier(0.65, 0, 0.35, 1) both;
+  }
+
+  /* The sphere pops in, then orbits gently on a long radius */
+  .hero__dot {
+    animation:
+      hero-dot 0.6s 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) both,
+      hero-orbit 7s 1.5s ease-in-out infinite alternate;
+  }
+
+  .hero__float-ring {
+    animation:
+      hero-pop 0.8s 1.1s var(--ease-out) both,
+      hero-bob 5.5s 1.9s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes hero-orbit {
+  from {
+    rotate: -6deg;
+  }
+  to {
+    rotate: 8deg;
+  }
+}
+
+@keyframes hero-bob {
+  to {
+    transform: translateY(-14px);
+  }
+}
+
+@keyframes hero-rise {
+  from {
+    transform: translateY(16px);
+  }
+}
+
+@keyframes hero-unmask {
+  from {
+    clip-path: inset(7% 7% 7% 7% round 32px);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 32px);
+  }
+}
+
+@keyframes hero-settle {
+  from {
+    transform: scale(1.12);
+  }
+}
+
+@keyframes hero-slide {
+  from {
+    transform: translate(12%, 10%);
+  }
+}
+
+@keyframes hero-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+}
+
+@keyframes hero-draw {
+  from {
+    stroke-dasharray: 0 352;
+  }
+}
+
+@keyframes hero-dot {
+  from {
+    transform: scale(0);
+  }
+}

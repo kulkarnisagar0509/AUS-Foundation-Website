@@ -1,0 +1,155 @@
+.focus {
+  background: var(--ivory);
+}
+
+/* Desktop: 4 columns x 3 rows, exactly six cells
+   [ learning (photo) | learning | inclusion (blue, wide)       ]
+   [ learning         | learning | recreation | independence    ]
+   [ family (teal, wide)         | partners (photo, wide)       ] */
+.focus__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: minmax(250px, auto);
+  gap: var(--bento-gap);
+}
+
+.focus-card {
+  gap: 1.5rem;
+  border: 1px solid transparent;
+}
+
+.focus-card__body {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: auto;
+}
+
+/* Learning: the anchor photo tile */
+.focus-card--learning {
+  grid-column: 1 / span 2;
+  grid-row: 1 / span 2;
+}
+
+.focus-card--learning .bento-card__title {
+  font-size: var(--text-card-lg);
+}
+
+.focus-card--learning .bento-card__text {
+  max-width: 48ch;
+  font-size: 1rem;
+}
+
+.focus-card--photo .focus-card__icon,
+.bento-card--photo .focus-card__icon {
+  background: var(--white);
+  color: var(--blue);
+}
+
+.focus-card--inclusion {
+  grid-column: 3 / span 2;
+  background: var(--blue);
+  color: var(--on-blue);
+}
+
+.focus-card--inclusion .bento-card__title {
+  color: var(--white);
+}
+
+.focus-card--inclusion .focus-card__icon {
+  background: rgb(255 255 255 / 0.15);
+  color: var(--white);
+}
+
+.focus-card--recreation {
+  background: var(--white);
+  border-color: var(--line);
+}
+
+.focus-card--recreation .focus-card__icon {
+  background: var(--orange-tint);
+  color: var(--orange-ink);
+}
+
+.focus-card--independence {
+  background: var(--green-tint);
+}
+
+.focus-card--independence .focus-card__icon {
+  background: var(--white);
+  color: var(--green-ink);
+}
+
+.focus-card--family {
+  grid-column: 1 / span 2;
+  background: var(--teal-ink);
+  color: rgb(255 255 255 / 0.92);
+}
+
+.focus-card--family .bento-card__title {
+  color: var(--white);
+}
+
+.focus-card--family .focus-card__icon {
+  background: rgb(255 255 255 / 0.15);
+  color: var(--white);
+}
+
+.focus-card--partners {
+  grid-column: 3 / span 2;
+}
+
+.focus-card--learning .media-fill img {
+  /* Keep the children's faces above the text panel */
+  object-position: 62% 30%;
+}
+
+.focus-card--partners .media-fill img {
+  object-position: 50% 60%;
+}
+
+.focus__cta {
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+@media (max-width: 1099.98px) {
+  .focus__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .focus-card--learning {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    min-height: 420px;
+  }
+
+  .focus-card--inclusion,
+  .focus-card--family,
+  .focus-card--partners {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 640px) {
+  .focus__grid {
+    grid-template-columns: 1fr;
+    grid-auto-rows: auto;
+  }
+
+  .focus-card {
+    min-height: 0;
+  }
+
+  .focus-card--learning,
+  .focus-card--partners {
+    min-height: 380px;
+  }
+
+  /* Taller on phones so the children stay visible above the longer text */
+  .focus-card--learning {
+    min-height: 500px;
+  }
+
+  .focus-card--learning .media-fill img {
+    object-position: 65% 0%;
+  }
+}

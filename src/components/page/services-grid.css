@@ -1,0 +1,93 @@
+.services {
+  background: var(--sky);
+}
+
+/* Five services: 3 across on the first row, 2 wider cards on the second. */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--bento-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.service-card {
+  --tone: var(--blue);
+  --tone-tint: var(--sky);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  grid-column: span 2;
+  padding: clamp(1.5rem, 1rem + 1.2vw, 2.25rem);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--tone);
+  border-radius: var(--radius-lg);
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
+}
+
+.service-card:nth-child(n + 4) {
+  grid-column: span 3;
+}
+
+.service-card--teal {
+  --tone: var(--teal-ink);
+  --tone-tint: var(--teal-tint);
+}
+
+.service-card--green {
+  --tone: var(--green-ink);
+  --tone-tint: var(--green-tint);
+}
+
+.service-card--orange {
+  --tone: var(--orange-ink);
+  --tone-tint: var(--orange-tint);
+}
+
+.service-card--navy {
+  --tone: var(--navy);
+  --tone-tint: var(--sky);
+}
+
+.service-card__icon {
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 50%;
+  background: var(--tone-tint);
+  color: var(--tone);
+}
+
+.service-card__title {
+  font-size: var(--text-card);
+}
+
+.service-card__text {
+  color: var(--slate);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+}
+
+@media (max-width: 1099.98px) {
+  .services-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .service-card,
+  .service-card:nth-child(n + 4) {
+    grid-column: span 1;
+  }
+
+  .service-card:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 640px) {
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,57 @@
+.cta-band {
+  padding-block: var(--section-space);
+}
+
+.cta-band__panel {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) auto;
+  align-items: center;
+  gap: 2rem 3rem;
+  overflow: hidden;
+  padding: clamp(2rem, 1.25rem + 3.5vw, 4rem);
+  border-radius: var(--radius-xl);
+  background:
+    radial-gradient(80% 120% at 100% 100%, rgb(18 48 74 / 0.5), transparent 60%),
+    var(--blue);
+  color: var(--on-blue);
+}
+
+/* A single ring echoing the circular logo mark */
+.cta-band__ring {
+  position: absolute;
+  top: -60%;
+  right: -8%;
+  width: min(60vw, 520px);
+  aspect-ratio: 1;
+  border: 2px solid rgb(255 255 255 / 0.14);
+  border-radius: 50%;
+  box-shadow: 0 0 0 50px rgb(255 255 255 / 0.03);
+  pointer-events: none;
+}
+
+.cta-band__copy {
+  position: relative;
+}
+
+.cta-band__title {
+  max-width: 18ch;
+  color: var(--white);
+  font-size: clamp(1.75rem, 1.3rem + 2vw, 2.75rem);
+}
+
+.cta-band__text {
+  max-width: 54ch;
+  margin-top: 1rem;
+  font-size: var(--text-lead);
+}
+
+.cta-band__actions {
+  position: relative;
+}
+
+@media (max-width: 859.98px) {
+  .cta-band__panel {
+    grid-template-columns: 1fr;
+  }
+}

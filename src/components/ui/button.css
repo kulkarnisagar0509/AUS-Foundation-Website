@@ -1,0 +1,139 @@
+.btn {
+  --btn-bg: var(--blue);
+  --btn-fg: var(--white);
+  --btn-border: var(--blue);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  min-height: 3.25rem;
+  padding: 0.8rem 1.5rem;
+  border: 2px solid var(--btn-border);
+  border-radius: var(--radius-pill);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s var(--ease-out),
+    box-shadow 0.2s ease;
+}
+
+.btn__icon {
+  flex: none;
+  transition: transform 0.25s var(--ease-out);
+}
+
+.btn:hover .btn__icon {
+  transform: translateX(3px);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn--primary:hover {
+  --btn-bg: var(--blue-deep);
+  --btn-border: var(--blue-deep);
+  box-shadow: 0 10px 24px -10px rgb(7 86 181 / 0.6);
+}
+
+.btn--secondary {
+  --btn-bg: transparent;
+  --btn-fg: var(--navy);
+  --btn-border: var(--line-strong);
+}
+
+.btn--secondary:hover {
+  --btn-bg: var(--white);
+  --btn-border: var(--navy);
+}
+
+/* Warm accent for the single most important action on navy.
+   Navy text on orange measures 5.53:1. */
+.btn--accent {
+  --btn-bg: var(--orange);
+  --btn-fg: var(--navy);
+  --btn-border: var(--orange);
+}
+
+.btn--accent:hover {
+  --btn-bg: var(--orange-hover);
+  --btn-border: var(--orange-hover);
+  box-shadow: 0 12px 28px -12px rgb(242 140 40 / 0.7);
+}
+
+/* For use on blue and navy surfaces */
+.btn--light {
+  --btn-bg: var(--white);
+  --btn-fg: var(--navy);
+  --btn-border: var(--white);
+}
+
+.btn--light:hover {
+  --btn-bg: var(--ivory);
+  --btn-border: var(--ivory);
+}
+
+.btn--outline-light {
+  --btn-bg: transparent;
+  --btn-fg: var(--white);
+  --btn-border: rgb(255 255 255 / 0.55);
+}
+
+.btn--outline-light:hover {
+  --btn-border: var(--white);
+  --btn-bg: rgb(255 255 255 / 0.08);
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.875rem;
+}
+
+@media (max-width: 420px) {
+  .btn-row .btn {
+    width: 100%;
+  }
+}
+
+/* Material-style ripple from the press point (see usePointerEffects) */
+.btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.btn > * {
+  position: relative;
+  z-index: 1;
+}
+
+.ripple {
+  position: absolute;
+  z-index: 0;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.28;
+  pointer-events: none;
+  animation: ripple 0.65s var(--ease-out) forwards;
+}
+
+@keyframes ripple {
+  to {
+    opacity: 0;
+    transform: scale(36);
+  }
+}

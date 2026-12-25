@@ -1,0 +1,115 @@
+.belonging {
+  background: var(--white);
+}
+
+/* Photo-led: the story panel overlaps a large photo from the left, leaving the
+   children in the photo fully visible on the right. */
+.belonging__stage {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: center;
+}
+
+.belonging__photo {
+  position: relative;
+  grid-column: 5 / -1;
+  grid-row: 1;
+  overflow: hidden;
+  aspect-ratio: 1.2 / 1;
+  border-radius: var(--radius-xl);
+  background: var(--sky);
+}
+
+.belonging__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 55% 70%;
+}
+
+.belonging__panel {
+  position: relative;
+  z-index: 1;
+  grid-column: 1 / span 6;
+  grid-row: 1;
+  padding: clamp(1.75rem, 1rem + 3vw, 3.25rem);
+  border-radius: var(--radius-xl);
+  background: var(--white);
+  box-shadow: var(--shadow-lg);
+}
+
+.belonging__panel .section-title {
+  max-width: 16ch;
+}
+
+.belonging__prose {
+  margin-top: 1.5rem;
+}
+
+.belonging__moments {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  margin-top: clamp(3rem, 6vw, 5rem);
+}
+
+.moment {
+  --tone: var(--blue);
+  padding-top: 1.25rem;
+  border-top: 4px solid var(--tone);
+}
+
+.moment--teal {
+  --tone: var(--teal);
+}
+
+.moment--green {
+  --tone: var(--green);
+}
+
+.moment--orange {
+  --tone: var(--orange);
+}
+
+.moment__title {
+  font-size: var(--text-card);
+}
+
+.moment__text {
+  margin-top: 0.5rem;
+  font-size: var(--text-sm);
+}
+
+@media (max-width: 1099.98px) {
+  .belonging__photo {
+    grid-column: 4 / -1;
+    aspect-ratio: 1 / 1;
+  }
+
+  .belonging__panel {
+    grid-column: 1 / span 7;
+  }
+
+  .belonging__moments {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .belonging__photo {
+    grid-column: 1 / -1;
+    aspect-ratio: 4 / 3;
+  }
+
+  .belonging__panel {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    margin: -3rem 0.75rem 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .belonging__moments {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,147 @@
+.donate-popup {
+  width: min(460px, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-xl);
+  background: transparent;
+  color: var(--slate);
+  overflow: visible;
+}
+
+.donate-popup::backdrop {
+  background: rgb(12 34 54 / 0.62);
+}
+
+.donate-popup__panel {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
+  border-radius: var(--radius-xl);
+  background:
+    radial-gradient(120% 70% at 100% 0%, var(--sky), transparent 60%),
+    var(--white);
+  box-shadow: var(--shadow-lg);
+  text-align: center;
+}
+
+/* Brand ring along the top edge, in the logo's colour order */
+.donate-popup__panel::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 6px;
+  background: linear-gradient(90deg, var(--blue) 0 35%, var(--teal) 35% 65%, var(--green) 65% 85%, var(--orange) 85%);
+}
+
+.donate-popup__close {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.85rem;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--navy);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.donate-popup__close:hover {
+  background: var(--sky);
+}
+
+.donate-popup__art {
+  position: relative;
+  width: 92px;
+  margin: 0.5rem auto 1.25rem;
+}
+
+.donate-popup__mark {
+  width: 92px;
+  height: auto;
+}
+
+.donate-popup__icon {
+  position: absolute;
+  right: -10px;
+  bottom: -4px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--white);
+  border-radius: 50%;
+  background: var(--orange);
+  color: var(--navy);
+}
+
+.donate-popup__eyebrow {
+  color: var(--teal-ink);
+  font-size: var(--text-xs);
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.donate-popup__title {
+  margin-top: 0.6rem;
+  font-size: clamp(1.6rem, 1.3rem + 1.4vw, 2.1rem);
+}
+
+.donate-popup__text {
+  max-width: 34ch;
+  margin: 0.85rem auto 0;
+  font-size: 1.0625rem;
+}
+
+.donate-popup__actions {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 1.75rem;
+}
+
+.donate-popup__cta {
+  width: 100%;
+}
+
+.donate-popup__later {
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--navy);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+
+.donate-popup__later:hover {
+  color: var(--blue);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .donate-popup[open] .donate-popup__panel {
+    animation: popup-in 0.45s var(--ease-out);
+  }
+
+  .donate-popup[open]::backdrop {
+    animation: backdrop-in 0.35s ease;
+  }
+}
+
+@keyframes popup-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+  }
+}
+
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+}
